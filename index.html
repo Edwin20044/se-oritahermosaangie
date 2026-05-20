@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para una niña muy especial ✨🌷</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fef1f2 0%, #fae8ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #5c3d48;
+            --accent-pink: #f472b6;
+            --accent-purple: #c084fc;
+            --accent-mint: #2dd4bf;
+            --accent-yellow: #fde047;
+            --border-color: #fbcfe8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Contenedor de la Carta */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border-color);
+            width: 100%;
+            max-width: 440px;
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(244, 114, 182, 0.15);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title {
+            font-family: 'Georgia', serif;
+            color: #4c1d95;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        .decor {
+            color: var(--accent-pink);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Cuadro de Poemas */
+        .display-box {
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px dashed #f472b6;
+            padding: 22px;
+            border-radius: 20px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .content-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-style: italic;
+            white-space: pre-line;
+            transition: all 0.4s ease;
+        }
+
+        /* --- ANIMACIÓN DEL TULIPÁN CSS --- */
+        .tulip-frame {
+            display: none;
+            width: 50px;
+            height: 95px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .tulip-flower {
+            position: relative;
+            width: 40px;
+            height: 45px;
+            margin: 0 auto;
+        }
+
+        .tulip-stem {
+            width: 5px;
+            height: 50px;
+            background: #4ade80;
+            margin: 0 auto;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .tulip-leaf {
+            position: absolute;
+            width: 20px;
+            height: 12px;
+            background: #22c55e;
+            border-radius: 0 100px 0 100px;
+            top: 15px;
+            left: 4px;
+            transform: rotate(-20deg);
+        }
+
+        .tulip-petal {
+            position: absolute;
+            width: 22px;
+            height: 42px;
+            border-radius: 100px 100px 0 0;
+            bottom: 0;
+            transform-origin: bottom center;
+        }
+
+        .p-center {
+            background: #ff6584;
+            left: 9px;
+            z-index: 2;
+        }
+
+        .p-left {
+            background: #ff4d6d;
+            left: 0;
+            z-index: 3;
+            transform: rotate(-20deg);
+            animation: openLeftTulip 1s ease forwards;
+        }
+
+        .p-right {
+            background: #ff4d6d;
+            right: 0;
+            z-index: 3;
+            transform: rotate(20deg);
+            animation: openRightTulip 1s ease forwards;
+        }
+
+        @keyframes openLeftTulip {
+            100% { transform: rotate(-35deg); }
+        }
+
+        @keyframes openRightTulip {
+            100% { transform: rotate(35deg); }
+        }
+
+        /* Estilos de Botones */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: #4a044e;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Colores Pastel para los Botones */
+        .btn-poem { background-color: #fce7f3; border: 1px solid #fbcfe8; }
+        .btn-poem:hover { background-color: #fbcfe8; transform: translateY(-2px); }
+
+        .btn-reason { background-color: #f3e8ff; border: 1px solid #e9d5ff; }
+        .btn-reason:hover { background-color: #e9d5ff; transform: translateY(-2px); }
+
+        .btn-compliment { background-color: #ccfbf1; border: 1px solid #99f6e4; }
+        .btn-compliment:hover { background-color: #99f6e4; transform: translateY(-2px); }
+
+        /* Color Pastel Verde Claro para el Tulipán */
+        .btn-tulip { background-color: #e8f5e9; border: 1px solid #c8e6c9; }
+        .btn-tulip:hover { background-color: #c8e6c9; transform: translateY(-2px); }
+
+        .btn-magic {
+            background: linear-gradient(45deg, #fbcfe8, #e9d5ff);
+            border: 1px solid #d8b4fe;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+        .btn-magic:hover {
+            transform: scale(1.03);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(192, 132, 252, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0); }
+        }
+
+        /* Partículas Mágicas Flotantes */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 1.4rem;
+            animation: fly 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-15vh) translateX(var(--drift)) scale(var(--size)) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Ajustes de Pantalla Chica */
+        @media (max-width: 380px) {
+            .card { padding: 20px; }
+            .title { font-size: 1.5rem; }
+            .content-text { font-size: 0.95rem; }
+            .btn { padding: 12px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 class="title">Angie</h1>
+        <div class="decor">✨ 🌷 💖 🌷 ✨</div>
+
+        <!-- Pantalla Dinámica -->
+        <div class="display-box" id="displayBox">
+            <!-- Marco del Tulipán Animado -->
+            <div class="tulip-frame" id="tulipFrame">
+                <div class="tulip-flower">
+                    <div class="tulip-petal p-left"></div>
+                    <div class="tulip-petal p-center"></div>
+                    <div class="tulip-petal p-right"></div>
+                </div>
+                <div class="tulip-stem">
+                    <div class="tulip-leaf"></div>
+                </div>
+            </div>
+            <p class="content-text" id="contentText">"Te invito a sonreír, yo pago las consecuencias."</p>
+        </div>
+
+        <!-- Botonera Interactiva -->
+        <div class="btn-group btn-container">
+            <button class="btn btn-poem" onclick="showPoem()">💖 Siguiente Poema</button>
+            <button class="btn btn-reason" onclick="showReason()">✨ Mensaje Secreto</button>
+            <button class="btn btn-compliment" onclick="showCompliment()">💭 Un Pensamiento Dulce</button>
+            <button class="btn btn-tulip" onclick="showTulipMsg()">🌷 Un Tulipán para Ti</button>
+            <button class="btn btn-magic" onclick="magicBurst()">❤️ Botón Mágico ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        // Bancos de datos interactivos intactos
+        const poems = [
+            "\"Te invito a sonreír,\nyo pago las consecuencias.\"",
+            "\"Por una mirada, un mundo;\npor una sonrisa, un cielo;\npor un beso... ¡yo no sé\nqué te diera por un beso!\"\n",
+            "\"Andábamos sin buscarnos,\npero sabiendo que andábamos\npara encontrarnos.\"\n",
+            "\"No sé tus pensamientos,\npero sé que coincidir contigo\nes lo mejor que me ha pasado.\"",
+            "\"Si el mundo entero fuera mío,\nte daría hasta el último rincón,\npero como solo tengo versos,\nte los entrego con el corazón.\""
+        ];
+
+        const reasons = [
+            "¿Sabías que cuando sonríes todo a tu alrededor se vuelve un poquito más brillante? ✨",
+            "Nota: Eres una persona increíblemente valiosa. No lo olvides nunca. 💖",
+            "Alguien se siente muy afortunado de tenerte en su vida. (Pista: ¡Quien te envió esto!) 💖",
+            "Si el día se pone gris, recuerda que tú tienes la magia para llenarlo de colores. 🎨💖",
+            "Deseo que hoy te pasen cosas hermosas, ¡te mereces lo mejor del mundo y mucho mas ! ⭐️"
+        ];
+
+        const compliments = [
+            "Tu existencia hace que este mundo sea mucho más lindo. 💕",
+            "Tienes esa chispa única que alegra cualquier conversación. ⚡",
+            "Ojalá pudieras verte a través de mis ojos, verías lo maravillosa que eres. ✨",
+            "Me encanta tu forma de ser. Nunca pierdas tu esencia. 💖",
+            "Tu sonrisa debería ser considerada una de las maravillas del mundo. 😊💖"
+        ];
+
+        // Mensaje especial para el nuevo botón del Tulipán
+        const tulipMessage = "Un tulipán hermoso que florece especialmente para ti, para recordarte lo hermosa, increíble y única que eres. 🌷✨";
+
+        const emojis = ['❤️', '✨', '💖', '🌷', '💕', '🦋', '⭐', '🌷'];
+        
+        let pIndex = 0;
+        let rIndex = 0;
+        let cIndex = 0;
+
+        const textEl = document.getElementById('contentText');
+        const tulipFrame = document.getElementById('tulipFrame');
+
+        // Función para cambiar textos con suavidad
+        function updateText(newText, showTulip = false) {
+            textEl.style.opacity = '0';
+            textEl.style.transform = 'scale(0.95)';
+            
+            if (!showTulip) {
+                tulipFrame.style.display = 'none';
+            }
+
+            setTimeout(() => {
+                if (showTulip) {
+                    tulipFrame.style.display = 'block';
+                    
+                    // Reiniciar la animación de los pétalos del tulipán para que vuelva a abrirse
+                    const pLeft = document.querySelector('.p-left');
+                    const pRight = document.querySelector('.p-right');
+                    pLeft.style.animation = 'none';
+                    pRight.style.animation = 'none';
+                    pLeft.offsetHeight; /* truco para reiniciar animaciones en el navegador */
+                    pLeft.style.animation = 'openLeftTulip 1s ease forwards';
+                    pRight.style.animation = 'openRightTulip 1s ease forwards';
+                }
+                
+                textEl.innerText = newText;
+                textEl.style.opacity = '1';
+                textEl.style.transform = 'scale(1)';
+            }, 250);
+        }
+
+        function showPoem() {
+            pIndex = (pIndex + 1) % poems.length;
+            updateText(poems[pIndex], false);
+            spawnParticles(3);
+        }
+
+        function showReason() {
+            rIndex = (rIndex + 1) % reasons.length;
+            updateText(reasons[rIndex], false);
+            spawnParticles(3);
+        }
+
+        function showCompliment() {
+            cIndex = (cIndex + 1) % compliments.length;
+            updateText(compliments[cIndex], false);
+            spawnParticles(3);
+        }
+
+        // Nueva función para activar el tulipán visualmente
+        function showTulipMsg() {
+            updateText(tulipMessage, true);
+            spawnParticles(8); // Ráfaga extra de cositas lindas por abrir el tulipán
+        }
+
+        // Generador de partículas hermosas (Flores, estrellas, corazones)
+        function spawnParticles(amount) {
+            for (let i = 0; i < amount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Elige un emoji lindo al azar
+                particle.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Ubicación horizontal aleatoria en la pantalla
+                particle.style.left = Math.random() * 100 + 'vw';
+                
+                // Variables dinámicas para CSS
+                const drift = (Math.random() * 300 - 150) + 'px';
+                const size = Math.random() * 0.7 + 0.7;
+                const rot = (Math.random() * 360) + 'deg';
+                
+                particle.style.setProperty('--drift', drift);
+                particle.style.setProperty('--size', size);
+                particle.style.setProperty('--rot', rot);
+                
+                // Duración de la animación
+                particle.style.animationDuration = (Math.random() * 1.5 + 2) + 's';
+                
+                document.body.appendChild(particle);
+                
+                // Limpieza del documento
+                setTimeout(() => particle.remove(), 3500);
+            }
+        }
+
+        // ¡Súper explosión interactiva para entretenerse!
+        function magicBurst() {
+            let count = 0;
+            const interval = setInterval(() => {
+                spawnParticles(3);
+                count++;
+                if(count > 10) clearInterval(interval); // Lanza ráfagas en oleadas
+            }, 100);
+        }
+    </script>
+</body>
+</html>
